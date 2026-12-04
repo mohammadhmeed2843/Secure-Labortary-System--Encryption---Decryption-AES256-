@@ -14,7 +14,7 @@
                 "${workspaceFolder}/lib/pdfbox-2.0.31.jar",
                 "${workspaceFolder}/lib/fontbox-2.0.31.jar",
                 "${workspaceFolder}/lib/commons-logging-1.2.jar",
-                "${workspaceFolder}/out/production/JavaFXApplication7",
+                "${workspaceFolder}/out",
                 "${workspaceFolder}/src"
             ]
         }

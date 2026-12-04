@@ -4,15 +4,13 @@ out/
 build/
 dist/
 
-# NetBeans
-nbproject/private/
-nbproject/Makefile-*.mk
-nbproject/Package-*.bash
-nbbuild/
-nbdist/
-
-# VS Code
-.vscode/settings.json
+# Local IDE metadata (VS Code configuration is tracked)
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+nbproject/
 
 # OS
 .DS_Store
@@ -26,3 +24,4 @@ Thumbs.db
 
 # Library zips (keep JARs, not archives)
 lib/*.zip
+lib/javafx-sdk-*/src.zip

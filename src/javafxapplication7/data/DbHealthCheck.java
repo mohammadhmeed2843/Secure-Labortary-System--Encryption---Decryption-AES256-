@@ -44,7 +44,7 @@ public final class DbHealthCheck {
             if (allOk) {
                 System.out.println("All checks passed.");
             } else {
-                System.out.println("Some tables are missing. Run migrate_v2.sql then migrate_v3.sql.");
+                System.out.println("Some tables are missing. Run START_APP.bat /setup.");
             }
 
         } catch (Exception e) {
