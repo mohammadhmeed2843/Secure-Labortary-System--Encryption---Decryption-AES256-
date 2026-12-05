@@ -4,7 +4,7 @@
 -- Requires psql; its backslash commands are not pgAdmin SQL statements.
 -- New databases receive the original sample data. Existing databases are upgraded.
 -- Preserves the previous migration behavior, including removal of test_records.
-\set ON_ERROR_STOP on
+
 SELECT EXISTS (SELECT FROM pg_database WHERE datname = 'pdfencryptionfolder') AS database_exists \gset
 \if :database_exists
 \else

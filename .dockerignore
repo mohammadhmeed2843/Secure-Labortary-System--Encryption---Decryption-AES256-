@@ -1,0 +1,9 @@
+.git
+.claude
+.vscode
+.runtime
+out
+screenshots
+lib/javafx-sdk-24
+.env
+START_APP.bat
