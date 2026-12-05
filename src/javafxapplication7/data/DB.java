@@ -22,10 +22,17 @@ import java.util.Properties;
  */
 public final class DB {
 
-    private static final String USER     = "postgres";
-    private static final String PASSWORD = "0000";
+    private static final String USER =
+        System.getenv().getOrDefault("DB_USER", "securelab");
+
+    private static final String PASSWORD =
+        System.getenv("DB_PASSWORD");
+
     private static final String URL =
-            "jdbc:postgresql://localhost:5432/pdfencryptionfolder";
+        System.getenv().getOrDefault(
+            "DB_URL",
+            "jdbc:postgresql://localhost:5433/pdfencryptionfolder"
+             );
 
     public static Connection connect() throws SQLException {
         try {
@@ -35,6 +42,9 @@ public final class DB {
                 "PostgreSQL JDBC driver not found. " +
                 "Ensure postgresql-*.jar is on the classpath.", e);
         }
+        if (PASSWORD == null || PASSWORD.isBlank()) {
+         throw new SQLException("DB_PASSWORD is not configured.");
+            }
 
         Properties props = new Properties();
         props.setProperty("user",            USER);

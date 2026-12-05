@@ -1,0 +1,41 @@
+
+services:
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: postgres
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./setup_database.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U \"$${POSTGRES_USER}\" -d pdfencryptionfolder -tAc 'SELECT 1 FROM users LIMIT 0'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: securelab-app:1.0
+
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/pdfencryptionfolder
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:6080:6080"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
