@@ -27,3 +27,11 @@ lib/*.zip
 lib/javafx-sdk-*/src.zip
 
 .env
+
+# Environment variables
+.env
+
+# Native application build files
+native-input/
+native-build/
+native-release/

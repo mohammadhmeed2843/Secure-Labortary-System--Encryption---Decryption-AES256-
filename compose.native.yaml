@@ -1,0 +1,25 @@
+name: securelab-native
+
+services:
+  db:
+    image: mohammadhmeed33/securelab:db-1.0
+
+    environment:
+      POSTGRES_USER: securelab
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-securelab_demo}
+      POSTGRES_DB: postgres
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - db-data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U securelab -d pdfencryptionfolder -tAc 'SELECT 1 FROM users LIMIT 0'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
