@@ -1,0 +1,32 @@
+
+name: securelab-release
+
+services:
+  db:
+    image: mohammadhmeed33/securelab:db-1.0
+    environment:
+      POSTGRES_USER: securelab
+      POSTGRES_PASSWORD: 123456789
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U securelab -d pdfencryptionfolder -tAc 'SELECT 1 FROM users LIMIT 0'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    image: mohammadhmeed33/securelab:app-1.0
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/pdfencryptionfolder
+      DB_USER: securelab
+      DB_PASSWORD: securelab_demo
+    ports:
+      - "127.0.0.1:6080:6080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
